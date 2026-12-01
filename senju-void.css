@@ -1,124 +1,26 @@
-
-/**
- * SENJU — VOID
- * Custom Discord Theme for Vencord
- * Dark • Minimal • Purple
- */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
+/* SENJU TEST */
 :root {
-    --background-primary: #0b0b12;
-    --background-secondary: #101019;
-    --background-tertiary: #08080e;
-    --background-floating: #141420;
-
-    --channeltextarea-background: #151520;
-    --chat-background: #0b0b12;
-
-    --brand-500: #8b5cf6;
-    --brand-560: #7c3aed;
-    --brand-600: #6d28d9;
-
-    --text-link: #a78bfa;
-    --text-normal: #e5e5ed;
-    --text-muted: #85859b;
-
-    --border-subtle: #222230;
-    --border-strong: #343447;
-
-    --radius-md: 10px;
-    --radius-lg: 14px;
+    --background-primary: #190d2b !important;
+    --background-secondary: #12091f !important;
+    --background-tertiary: #080510 !important;
+    --background-floating: #1e1033 !important;
+    --brand-500: #a855f7 !important;
+    --brand-560: #9333ea !important;
+    --brand-600: #7e22ce !important;
 }
 
-/* Main font */
-* {
-    font-family: 'Inter', sans-serif;
+body {
+    background: #190d2b !important;
 }
 
-/* Backgrounds */
-.appMount__51fd7,
-.app__160d8,
-.bg__9607e {
-    background: #090910 !important;
+[class*="sidebar"] {
+    background: #12091f !important;
 }
 
-.chatContent__5dca8,
-.container__01ae2 {
-    background: #0c0c14 !important;
+[class*="chat"] {
+    background-color: #190d2b !important;
 }
 
-/* Server sidebar */
-.guilds__5e03b {
-    background: #08080e !important;
-}
-
-/* Channels */
-.sidebar__5e03b {
-    background: #0d0d15 !important;
-}
-
-/* Selected channel */
-.modeSelected__2ea32 .name__2ea32 {
-    color: #c4b5fd !important;
-}
-
-/* Hover */
-.interactive__2ea32:hover {
-    background: rgba(139, 92, 246, 0.10) !important;
-}
-
-/* Message box */
-.channelTextArea__74017 {
-    background: #14141f !important;
-    border: 1px solid #252536 !important;
-    border-radius: 14px !important;
-    transition: border-color 0.2s ease;
-}
-
-.channelTextArea__74017:focus-within {
-    border-color: rgba(139, 92, 246, 0.55) !important;
-}
-
-/* Buttons */
-button {
-    transition: 0.2s ease !important;
-}
-
-button:hover {
-    filter: brightness(1.12);
-}
-
-/* Scrollbars */
-::-webkit-scrollbar-thumb {
-    background: #353044 !important;
-    border-radius: 20px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #7150a8 !important;
-}
-
-/* Selection */
-::selection {
-    background: rgba(139, 92, 246, 0.35);
-}
-
-/* User panel */
-.panels__5e03b {
-    background: #0b0b12 !important;
-    border-top: 1px solid #1c1c2a !important;
-}
-
-/* Popups */
-.menu__088f7,
-.modal__4f3b2 {
-    background: #12121c !important;
-    border: 1px solid #252536 !important;
-    border-radius: 12px !important;
-}
-
-/* Subtle purple glow */
-.avatar__44b4b:hover {
-    box-shadow: 0 0 12px rgba(139, 92, 246, 0.25);
+[class*="guilds"] {
+    background: #080510 !important;
 }
