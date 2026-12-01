@@ -4,14 +4,14 @@
    Glossy acrylic • pearlescent violet • obsidian • soft fantasy
    ═══════════════════════════════════════════════════════════════════════ */
 
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
 /* Signature typeface hosted in the theme repository */
 @font-face {
   font-family: "Priestacy";
   src: url("https://raw.githubusercontent.com/senju-isthebest/senju-discord-them/main/Priestacy.otf") format("opentype");
   font-display: swap;
 }
-
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 
 :root,
 #app-mount {
