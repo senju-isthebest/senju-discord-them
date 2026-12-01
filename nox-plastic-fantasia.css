@@ -1,0 +1,321 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   NØX — PLASTIC FANTASIA
+   SENJU / personal Vencord theme
+   Glossy acrylic • pearlescent violet • obsidian • soft fantasy
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Signature typeface hosted in the theme repository */
+@font-face {
+  font-family: "Priestacy";
+  src: url("https://raw.githubusercontent.com/senju-isthebest/senju-discord-them/main/Priestacy.otf") format("opentype");
+  font-display: swap;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root,
+#app-mount {
+  --nox-ink: #08070d;
+  --nox-night: #0d0b13;
+  --nox-panel: #13101b;
+  --nox-panel-raised: #1b1625;
+  --nox-plastic: #211a2d;
+  --nox-lilac: #c4a8ff;
+  --nox-orchid: #9b76e8;
+  --nox-violet: #7146bd;
+  --nox-pearl: #e9e0f7;
+  --nox-muted: #92869f;
+  --nox-edge: rgba(208, 181, 255, .14);
+  --nox-edge-bright: rgba(218, 195, 255, .26);
+  --nox-shine: rgba(255, 255, 255, .055);
+  --nox-shadow: rgba(0, 0, 0, .42);
+
+  --background-primary: #100d17 !important;
+  --background-secondary: #0b0911 !important;
+  --background-secondary-alt: #14101b !important;
+  --background-tertiary: #07060b !important;
+  --background-floating: #191321 !important;
+  --background-mobile-primary: #100d17 !important;
+  --background-mobile-secondary: #0b0911 !important;
+  --channeltextarea-background: #191321 !important;
+
+  --background-modifier-hover: rgba(179, 143, 246, .075) !important;
+  --background-modifier-active: rgba(179, 143, 246, .11) !important;
+  --background-modifier-selected: rgba(159, 117, 232, .15) !important;
+  --background-modifier-accent: rgba(179, 143, 246, .08) !important;
+
+  --brand-500: #b59af4 !important;
+  --brand-560: #9975e4 !important;
+  --brand-600: #7a52c6 !important;
+  --text-normal: #e9e2f2 !important;
+  --text-muted: #968ba4 !important;
+  --text-link: #c3a8ff !important;
+  --interactive-normal: #a69bb6 !important;
+  --interactive-hover: #e9ddff !important;
+  --interactive-active: #fff !important;
+
+  --font-primary: "Manrope", "gg sans", sans-serif !important;
+  --font-display: "Manrope", "gg sans", sans-serif !important;
+
+  --nox-radius: 12px;
+  --nox-ease: cubic-bezier(.2,.72,.22,1);
+}
+
+/* Base: ink-black canvas with restrained pearl atmosphere */
+html, body, #app-mount {
+  background: var(--nox-ink) !important;
+  font-family: "Manrope", "gg sans", sans-serif !important;
+}
+#app-mount {
+  background:
+    radial-gradient(ellipse at 78% -8%, rgba(134, 88, 204, .14), transparent 38%),
+    radial-gradient(ellipse at 2% 96%, rgba(82, 51, 135, .10), transparent 34%),
+    #08070d !important;
+}
+
+/* Acrylic panels: subtle top highlight, inner edge, soft shadow */
+[class*="guilds"],
+[class*="sidebar"],
+[class*="panels"],
+[class*="chatContent"] {
+  position: relative;
+}
+[class*="guilds"] {
+  background: linear-gradient(180deg, #0c0912, #08070d 72%) !important;
+  border-right: 1px solid var(--nox-edge) !important;
+  box-shadow: 8px 0 26px rgba(0,0,0,.18) !important;
+}
+[class*="sidebar"] {
+  background:
+    linear-gradient(160deg, rgba(255,255,255,.018), transparent 22%),
+    #100d17 !important;
+  border-right: 1px solid rgba(206,178,255,.10) !important;
+  box-shadow: 8px 0 28px rgba(0,0,0,.13) !important;
+}
+[class*="chatContent"] {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(128,82,190,.10), transparent 42%),
+    radial-gradient(ellipse at 0% 100%, rgba(86,56,140,.065), transparent 38%),
+    #100d17 !important;
+}
+[class*="panels"] {
+  background: linear-gradient(160deg, #15101d, #0b0911 72%) !important;
+  border-top: 1px solid var(--nox-edge) !important;
+  box-shadow: 0 -8px 24px rgba(0,0,0,.16) !important;
+}
+
+/* Server icons: polished acrylic tiles */
+[class*="guild"] [class*="childWrapper"] {
+  background: linear-gradient(145deg, #292035 0%, #17111f 58%, #100d17 100%) !important;
+  border: 1px solid rgba(219,195,255,.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.075),
+    inset 0 -5px 10px rgba(0,0,0,.18),
+    0 3px 9px rgba(0,0,0,.2) !important;
+  transition: transform .22s var(--nox-ease), border-radius .22s var(--nox-ease), box-shadow .22s var(--nox-ease), filter .22s ease !important;
+}
+[class*="guild"]:hover [class*="childWrapper"] {
+  border-radius: 13px !important;
+  transform: translateY(-1px) scale(1.035) !important;
+  filter: brightness(1.09) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    0 5px 16px rgba(0,0,0,.27),
+    0 0 17px rgba(145,105,220,.12) !important;
+}
+[class*="guild"] [class*="selected"] [class*="childWrapper"] {
+  background: linear-gradient(145deg, #3a2b50, #20172c 65%, #15101e) !important;
+  border: 1px solid rgba(218,194,255,.29) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.13),
+    inset 0 -7px 12px rgba(0,0,0,.16),
+    0 0 0 1px rgba(179,143,246,.08),
+    0 0 20px rgba(139,92,210,.17) !important;
+}
+[class*="guild"] [class*="pill"] [class*="item"] {
+  background: linear-gradient(180deg, #eadfff, #a887eb 52%, #7853bd) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 0 9px rgba(174,137,242,.3) !important;
+}
+
+/* Channel rows: pill-like inset controls */
+[class*="channel"] [class*="link"] {
+  margin: 2px 5px !important;
+  border-radius: 9px !important;
+  transition: background .18s ease, transform .18s var(--nox-ease), box-shadow .18s ease !important;
+}
+[class*="channel"] [class*="link"]:hover {
+  background: linear-gradient(100deg, rgba(182,146,247,.09), rgba(182,146,247,.025)) !important;
+  transform: translateX(2px) !important;
+}
+[class*="modeSelected"] [class*="link"] {
+  background: linear-gradient(105deg, rgba(153,113,222,.17), rgba(153,113,222,.035)) !important;
+  box-shadow: inset 2px 0 0 #b89af2, inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+[class*="modeSelected"] [class*="name"] {
+  color: #ddceff !important;
+}
+[class*="category"] [class*="name"] {
+  font-weight: 800 !important;
+  letter-spacing: .055em !important;
+}
+
+/* Header: slim dark glass with precise separator */
+[class*="title"] {
+  background: rgba(15,12,20,.88) !important;
+}
+[class*="toolbar"] {
+  border-bottom: 1px solid rgba(207,178,255,.075) !important;
+}
+[class*="toolbar"] [class*="icon"] {
+  transition: color .18s ease, transform .18s var(--nox-ease) !important;
+}
+[class*="toolbar"] [class*="icon"]:hover {
+  color: var(--nox-lilac) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Message rows: a whisper of material on hover; no card clutter */
+[class*="message"]:hover {
+  background: rgba(201,174,255,.022) !important;
+}
+[class*="mentioned"] {
+  background: linear-gradient(90deg, rgba(153,110,225,.13), rgba(153,110,225,.025)) !important;
+  border-left: 2px solid #a988e9 !important;
+}
+[class*="mentioned"]:hover {
+  background: rgba(153,110,225,.15) !important;
+}
+[class*="repliedMessage"] {
+  opacity: .9 !important;
+}
+
+/* Composer: raised glossy capsule */
+[class*="channelTextArea"] {
+  background: linear-gradient(160deg, #211a2c, #171220 72%) !important;
+  border: 1px solid rgba(209,181,255,.14) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.055),
+    0 5px 18px rgba(0,0,0,.16) !important;
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s var(--nox-ease) !important;
+}
+[class*="channelTextArea"]:focus-within {
+  border-color: rgba(212,188,255,.30) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.065),
+    0 0 0 1px rgba(171,130,239,.06),
+    0 0 22px rgba(126,81,194,.09) !important;
+}
+[class*="channelTextArea"] button:hover {
+  color: #d1baff !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Search field: inset glass */
+[class*="searchBar"] {
+  background: linear-gradient(150deg, #211a2c, #171220) !important;
+  border: 1px solid rgba(207,178,255,.12) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important;
+  transition: border-color .2s ease, box-shadow .2s ease !important;
+}
+[class*="searchBar"]:focus-within {
+  border-color: rgba(205,179,255,.27) !important;
+  box-shadow: 0 0 16px rgba(133,87,203,.08) !important;
+}
+
+/* Menus and popouts: frosted plastic, layered shadow */
+[class*="menu"],
+[class*="userPopout"],
+[class*="userProfile"] {
+  background: linear-gradient(155deg, #21192c, #15111d 70%) !important;
+  border: 1px solid rgba(209,181,255,.15) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.055),
+    0 16px 48px rgba(0,0,0,.44),
+    0 0 25px rgba(100,64,157,.05) !important;
+  overflow: hidden !important;
+}
+[class*="menu"] [class*="item"]:hover {
+  background: rgba(172,133,237,.11) !important;
+  border-radius: 8px !important;
+}
+
+/* Modal surfaces */
+[class*="modal"] {
+  background: linear-gradient(155deg, #20182a, #15111d 70%) !important;
+  border: 1px solid var(--nox-edge) !important;
+  border-radius: 17px !important;
+  box-shadow: 0 22px 70px rgba(0,0,0,.45) !important;
+}
+[class*="standardSidebarView"] {
+  background: #0c0a12 !important;
+}
+[class*="contentRegion"] {
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(130,85,195,.055), transparent 40%),
+    #100d17 !important;
+}
+
+/* Buttons: plastic depth without altering Discord functionality */
+button {
+  transition: filter .16s ease, transform .16s var(--nox-ease), box-shadow .16s ease !important;
+}
+button:hover {
+  filter: brightness(1.07) !important;
+}
+button:active {
+  transform: scale(.985) !important;
+}
+
+/* Small signature treatment: Priestacy only for identity labels */
+[class*="guilds"] [class*="tooltip"],
+[class*="sidebar"] [class*="header"] [class*="name"] {
+  text-shadow: 0 0 12px rgba(177,144,245,.10) !important;
+}
+
+/* Typography: readable UI, ornamental font reserved for branded surfaces */
+body, button, input, textarea {
+  font-family: "Manrope", "gg sans", sans-serif !important;
+}
+[class*="timestamp"] {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+  opacity: .72 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px !important;
+  height: 5px !important;
+}
+::-webkit-scrollbar-track { background: transparent !important; }
+::-webkit-scrollbar-thumb {
+  background: rgba(153,117,203,.24) !important;
+  border-radius: 20px !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(188,153,242,.43) !important;
+}
+
+/* Focus and selection */
+::selection {
+  background: rgba(146,105,220,.38) !important;
+  color: #fff !important;
+}
+*:focus-visible {
+  outline: 1px solid rgba(201,174,255,.38) !important;
+  outline-offset: 2px !important;
+}
+
+/* Keep animation restrained and respect OS motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* NØX / Plastic Fantasia — composed, not loud. */
