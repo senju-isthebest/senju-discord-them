@@ -37,9 +37,7 @@
    Every effect is drawn in CSS or inline SVG, so the theme is a single
    text file. The only external files are the two fonts in this repo.
    ============================================================ */
-/* English: Priestacy covers Basic Latin, Latin-1 and Latin Extended.
-   It is a thin script with a small x-height, so size-adjust enlarges it
-   a little to keep chat text readable at Discord's default sizes. */
+/* Decorative Latin display face, used only for the server name below. */
 @font-face {
   font-family: "Priestacy";
   src: url("https://raw.githubusercontent.com/senju-isthebest/senju-discord-them/main/Priestacy.otf") format("opentype"),
@@ -49,12 +47,13 @@
   font-display: swap;
 }
 
-/* Arabic: Hayah has joined letters, mark positioning (harakat) and a full
-   punctuation set. It is also the fallback for anything Priestacy lacks. */
+/* Arabic face: unicode-range ensures only Arabic glyphs use this font. */
 @font-face {
   font-family: "Hayah";
   src: url("https://raw.githubusercontent.com/senju-isthebest/senju-discord-them/main/Hayah.otf") format("opentype"),
        url("https://cdn.jsdelivr.net/gh/senju-isthebest/senju-discord-them@main/Hayah.otf") format("opentype");
+  /* Apply Hayah only to Arabic glyphs. Latin text falls back to Discord's UI font. */
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
   size-adjust: 112%;
   font-display: swap;
 }
@@ -97,8 +96,8 @@
   --pi-selected:   rgba(201, 42, 58, .13);
   --pi-mention:    rgba(255, 122, 46, .10);
 
-  /* English letters use Priestacy, Arabic letters use Hayah */
-  --pi-font:       "Priestacy", "Hayah", "gg sans", "Segoe UI", system-ui, sans-serif;
+  /* Arabic glyphs use Hayah; Latin text uses Discord's readable UI font. */
+  --pi-font:       "Hayah", "gg sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
   --pi-ease:       cubic-bezier(.22, .7, .24, 1);
   --pi-radius:     10px;
@@ -203,10 +202,8 @@
   --scrollbar-auto-scrollbar-color-thumb: rgba(176, 140, 255, .22) !important;
   --scrollbar-auto-scrollbar-color-track: transparent !important;
 
-  /* Fonts */
+  /* Keep Discord's native typography; Hayah is selected only for Arabic glyphs. */
   --font-primary:                  var(--pi-font) !important;
-  --font-display:                  var(--pi-font) !important;
-  --font-headline:                 var(--pi-font) !important;
 }
 
 html,
@@ -840,29 +837,28 @@ input[class*="inputDefault_"]:focus {
 
 /* ============================================================
    14  TYPOGRAPHY
-   Priestacy for English and Hayah for Arabic, everywhere except code,
-   which stays monospace so it remains aligned and readable. The
-   unicode-range split in section 00 sends each script to its own font,
-   so one font-family stack is enough for mixed Arabic/English text.
+   Arabic glyphs use Hayah through unicode-range in section 00.
+   All other text keeps Discord's readable UI font.
+   Priestacy is reserved exclusively for the server name.
    ============================================================ */
 html,
 body,
 button,
 input,
 select,
-textarea,
-body :not(code):not(code *):not(pre):not(pre *) {
+textarea {
   font-family: var(--pi-font) !important;
 }
-body :not(code):not(code *):not(pre):not(pre *) {
-  letter-spacing: .015em;
-  /* Priestacy's strokes are hairline-thin; a sliver of outline gives
-     them enough weight to read on a dark background. */
-  -webkit-text-stroke: .3px currentColor;
+
+/* Priestacy affects Latin letters in the server name only.
+   Arabic letters in an Arabic server name still use Hayah. */
+[class*="sidebar_"] [class*="header_"] [class*="name_"] {
+  font-family: "Priestacy", "Hayah", "gg sans", "Segoe UI", sans-serif !important;
+  letter-spacing: .06em;
+  font-weight: 400;
 }
-h1, h2, h3 {
-  letter-spacing: .02em;
-}
+
+/* Keep message text readable and preserve Discord's natural text direction. */
 [class*="messageContent_"],
 [class*="markup_"] {
   line-height: 1.5;
