@@ -2,7 +2,7 @@
  * @name Phantom Ignition
  * @description A cinematic obsidian theme: drifting embers, volcanic smoke, glowing fractures, black glass surfaces.
  * @author senju-isthebest
- * @version 1.0.0
+ * @version 1.1.0
  * @source https://github.com/senju-isthebest/senju-discord-them
  * @website https://github.com/senju-isthebest/senju-discord-them
  *
@@ -35,11 +35,27 @@
 /* ============================================================
    00  FONTS
    Every effect is drawn in CSS or inline SVG, so the theme is a single
-   text file with nothing external to host except the font.
+   text file. The only external files are the two fonts in this repo.
    ============================================================ */
+/* English: Priestacy covers Basic Latin, Latin-1 and Latin Extended.
+   It is a thin script with a small x-height, so size-adjust enlarges it
+   a little to keep chat text readable at Discord's default sizes. */
 @font-face {
   font-family: "Priestacy";
-  src: url("https://raw.githubusercontent.com/senju-isthebest/senju-discord-them/main/Priestacy.otf") format("opentype");
+  src: url("https://raw.githubusercontent.com/senju-isthebest/senju-discord-them/main/Priestacy.otf") format("opentype"),
+       url("https://cdn.jsdelivr.net/gh/senju-isthebest/senju-discord-them@main/Priestacy.otf") format("opentype");
+  unicode-range: U+0020-007E, U+00A0-024F, U+2000-206F, U+20AC;
+  size-adjust: 118%;
+  font-display: swap;
+}
+
+/* Arabic: Hayah has joined letters, mark positioning (harakat) and a full
+   punctuation set. It is also the fallback for anything Priestacy lacks. */
+@font-face {
+  font-family: "Hayah";
+  src: url("https://raw.githubusercontent.com/senju-isthebest/senju-discord-them/main/Hayah.otf") format("opentype"),
+       url("https://cdn.jsdelivr.net/gh/senju-isthebest/senju-discord-them@main/Hayah.otf") format("opentype");
+  size-adjust: 112%;
   font-display: swap;
 }
 
@@ -80,6 +96,9 @@
   --pi-active:     rgba(176, 140, 255, .13);
   --pi-selected:   rgba(201, 42, 58, .13);
   --pi-mention:    rgba(255, 122, 46, .10);
+
+  /* English letters use Priestacy, Arabic letters use Hayah */
+  --pi-font:       "Priestacy", "Hayah", "gg sans", "Segoe UI", system-ui, sans-serif;
 
   --pi-ease:       cubic-bezier(.22, .7, .24, 1);
   --pi-radius:     10px;
@@ -184,8 +203,10 @@
   --scrollbar-auto-scrollbar-color-thumb: rgba(176, 140, 255, .22) !important;
   --scrollbar-auto-scrollbar-color-track: transparent !important;
 
-  /* Fonts: Inter-class body face with Discord's own as fallback */
-  --font-primary: "gg sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  /* Fonts */
+  --font-primary:                  var(--pi-font) !important;
+  --font-display:                  var(--pi-font) !important;
+  --font-headline:                 var(--pi-font) !important;
 }
 
 html,
@@ -404,11 +425,9 @@ nav[class*="guilds_"]::after {
 /* Categories: small caps labels, quiet until hovered */
 [class*="containerDefault_"] [class*="name_"],
 [class*="categoryHeader_"] [class*="name_"] {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  color: var(--pi-text-faint) !important;
+  color: var(--pi-text-dim) !important;
   transition: color .2s var(--pi-ease);
 }
 [class*="containerDefault_"]:hover [class*="name_"] {
@@ -523,8 +542,8 @@ ol[class*="scrollerInner_"] {
   letter-spacing: .005em;
 }
 [class*="timestamp_"] {
-  font-size: .7rem;
-  color: var(--pi-text-faint) !important;
+  font-size: .78rem;
+  color: var(--pi-text-dim) !important;
   letter-spacing: .02em;
 }
 
@@ -656,11 +675,9 @@ blockquote > [class*="blockquoteDivider_"] {
   border-left: 1px solid var(--pi-edge);
 }
 [class*="membersGroup_"] {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  color: var(--pi-text-faint) !important;
+  color: var(--pi-text-dim) !important;
 }
 [class*="member_"] {
   border-radius: var(--pi-radius) !important;
@@ -823,23 +840,32 @@ input[class*="inputDefault_"]:focus {
 
 /* ============================================================
    14  TYPOGRAPHY
-   Body text keeps Discord's readable face. Priestacy is used only for
-   a few decorative titles: the server name and modal headings. It is
-   never applied to messages, channel names or usernames.
+   Priestacy for English and Hayah for Arabic, everywhere except code,
+   which stays monospace so it remains aligned and readable. The
+   unicode-range split in section 00 sends each script to its own font,
+   so one font-family stack is enough for mixed Arabic/English text.
    ============================================================ */
-[class*="sidebar_"] [class*="header_"] [class*="name_"],
-[class*="modal_"] [class*="header_"] h1,
-[class*="modal_"] h1[class*="title_"] {
-  font-family: "Priestacy", "gg sans", "Segoe UI", sans-serif !important;
-  letter-spacing: .06em;
-  font-weight: 400;
+html,
+body,
+button,
+input,
+select,
+textarea,
+body :not(code):not(code *):not(pre):not(pre *) {
+  font-family: var(--pi-font) !important;
+}
+body :not(code):not(code *):not(pre):not(pre *) {
+  letter-spacing: .015em;
+  /* Priestacy's strokes are hairline-thin; a sliver of outline gives
+     them enough weight to read on a dark background. */
+  -webkit-text-stroke: .3px currentColor;
 }
 h1, h2, h3 {
-  letter-spacing: .01em;
+  letter-spacing: .02em;
 }
 [class*="messageContent_"],
 [class*="markup_"] {
-  line-height: 1.42;
+  line-height: 1.5;
 }
 
 /* ============================================================
