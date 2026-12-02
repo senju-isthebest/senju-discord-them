@@ -1,0 +1,861 @@
+/**
+ * @name Phantom Ignition
+ * @description A cinematic obsidian theme: drifting embers, volcanic smoke, glowing fractures, black glass surfaces.
+ * @author senju-isthebest
+ * @version 1.0.0
+ * @source https://github.com/senju-isthebest/senju-discord-them
+ * @website https://github.com/senju-isthebest/senju-discord-them
+ *
+ * Install (Vencord > Themes > Online Themes):
+ *   https://raw.githubusercontent.com/senju-isthebest/senju-discord-them/main/phantom-ignition.theme.css
+ *
+ * Sections
+ *   00  Fonts
+ *   01  Design tokens
+ *   02  Discord variable mapping
+ *   03  Atmosphere (smoke, embers, fractures)
+ *   04  Server rail
+ *   05  Channel sidebar and user panel
+ *   06  Chat header
+ *   07  Messages
+ *   08  Chat input
+ *   09  Member list
+ *   10  Popouts, menus, tooltips
+ *   11  Modals and settings
+ *   12  Voice
+ *   13  Controls, scrollbars, focus
+ *   14  Typography
+ *   15  Reduced motion
+ *
+ * Selectors match the stable prefix of Discord's hashed class names, for
+ * example [class*="sidebar_"]. Discord rebuilds those suffixes on every
+ * release, so avoid exact class names.
+ */
+
+/* ============================================================
+   00  FONTS
+   Every effect is drawn in CSS or inline SVG, so the theme is a single
+   text file with nothing external to host except the font.
+   ============================================================ */
+@font-face {
+  font-family: "Priestacy";
+  src: url("https://raw.githubusercontent.com/senju-isthebest/senju-discord-them/main/Priestacy.otf") format("opentype");
+  font-display: swap;
+}
+
+/* ============================================================
+   01  DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Obsidian scale, darkest to lightest */
+  --pi-void:       #07050a;
+  --pi-obsidian:   #0b0810;
+  --pi-basalt:     #110d17;
+  --pi-slate:      #17121f;
+  --pi-glass:      #1d1727;
+  --pi-glass-hi:   #261e33;
+
+  /* Light sources */
+  --pi-ember:      #ff7a2e;
+  --pi-ember-soft: #d9642a;
+  --pi-crimson:    #c92a3a;
+  --pi-wine:       #6e1530;
+  --pi-violet:     #8c5cff;
+  --pi-violet-dim: #5d3bb5;
+
+  /* Text */
+  --pi-text:       #e8e1ee;
+  --pi-text-dim:   #a79bb4;
+  --pi-text-faint: #7a6f88;
+  --pi-silver:     #c9c4d3;
+
+  /* Edges and light */
+  --pi-edge:       rgba(205, 180, 255, .10);
+  --pi-edge-hi:    rgba(225, 205, 255, .20);
+  --pi-sheen:      rgba(255, 255, 255, .045);
+  --pi-shadow:     rgba(0, 0, 0, .55);
+
+  /* States */
+  --pi-hover:      rgba(176, 140, 255, .08);
+  --pi-active:     rgba(176, 140, 255, .13);
+  --pi-selected:   rgba(201, 42, 58, .13);
+  --pi-mention:    rgba(255, 122, 46, .10);
+
+  --pi-ease:       cubic-bezier(.22, .7, .24, 1);
+  --pi-radius:     10px;
+}
+
+/* ============================================================
+   02  DISCORD VARIABLE MAPPING
+   Discord keeps both a legacy set (--background-primary...) and a
+   newer set (--background-base-*, --background-surface-*). Setting
+   both keeps the theme working across client updates. A variable
+   Discord no longer reads is simply ignored.
+   ============================================================ */
+.theme-dark,
+.theme-darker,
+.theme-light,
+:root {
+  /* Newer set */
+  --background-base-lowest:        var(--pi-void) !important;
+  --background-base-lower:         var(--pi-obsidian) !important;
+  --background-base-low:           var(--pi-basalt) !important;
+  --background-surface-high:       var(--pi-slate) !important;
+  --background-surface-higher:     var(--pi-glass) !important;
+  --background-surface-highest:    var(--pi-glass-hi) !important;
+  --chat-background-default:       var(--pi-basalt) !important;
+  --channeltextarea-background:    var(--pi-glass) !important;
+  --input-background:              var(--pi-obsidian) !important;
+
+  /* Legacy set */
+  --background-primary:            var(--pi-basalt) !important;
+  --background-secondary:          var(--pi-obsidian) !important;
+  --background-secondary-alt:      var(--pi-slate) !important;
+  --background-tertiary:           var(--pi-void) !important;
+  --background-floating:           var(--pi-glass) !important;
+  --background-accent:             var(--pi-glass-hi) !important;
+  --background-mobile-primary:     var(--pi-basalt) !important;
+  --background-mobile-secondary:   var(--pi-obsidian) !important;
+  --modal-background:              var(--pi-slate) !important;
+  --modal-footer-background:       var(--pi-obsidian) !important;
+  --card-background-default:       var(--pi-slate) !important;
+  --deprecated-card-bg:            var(--pi-slate) !important;
+  --deprecated-quickswitcher-input-background: var(--pi-obsidian) !important;
+  --activity-card-background:      var(--pi-slate) !important;
+  --toast-background:              var(--pi-glass) !important;
+  --elevation-low:                 0 2px 8px var(--pi-shadow) !important;
+  --elevation-high:                0 12px 40px var(--pi-shadow) !important;
+
+  /* Interaction states */
+  --background-modifier-hover:     var(--pi-hover) !important;
+  --background-modifier-active:    var(--pi-active) !important;
+  --background-modifier-selected:  var(--pi-selected) !important;
+  --background-modifier-accent:    var(--pi-edge) !important;
+  --background-mod-subtle:         var(--pi-hover) !important;
+  --background-mod-normal:         var(--pi-active) !important;
+  --background-mod-strong:         rgba(176, 140, 255, .18) !important;
+  --interactive-background-hover:  var(--pi-hover) !important;
+  --interactive-background-active: var(--pi-active) !important;
+  --interactive-background-selected: var(--pi-selected) !important;
+  --message-background-hover:      rgba(176, 140, 255, .03) !important;
+
+  /* Accent: crimson is the brand colour, violet is the secondary light */
+  --brand-experiment:              var(--pi-crimson) !important;
+  --brand-500:                     #c92a3a !important;
+  --brand-530:                     #b32433 !important;
+  --brand-560:                     #9d1f2d !important;
+  --brand-600:                     #8a1b28 !important;
+  --brand-360:                     #e0505e !important;
+  --brand-400:                     #d63c4c !important;
+  --text-brand:                    #ff8a5b !important;
+
+  /* Text */
+  --text-normal:                   var(--pi-text) !important;
+  --text-default:                  var(--pi-text) !important;
+  --text-primary:                  var(--pi-text) !important;
+  --text-secondary:                var(--pi-text-dim) !important;
+  --text-muted:                    var(--pi-text-dim) !important;
+  --text-tertiary:                 var(--pi-text-faint) !important;
+  --header-primary:                #f3edf8 !important;
+  --header-secondary:              var(--pi-text-dim) !important;
+  --text-link:                     #b79bff !important;
+  --interactive-normal:            var(--pi-text-dim) !important;
+  --interactive-hover:             #f3edf8 !important;
+  --interactive-active:            #ffffff !important;
+  --interactive-muted:             #4a4057 !important;
+  --channels-default:              var(--pi-text-faint) !important;
+
+  /* Status */
+  --status-positive:               #4fb98a !important;
+  --status-warning:                #e8a23c !important;
+  --status-danger:                 #e5484d !important;
+  --status-online:                 #4fb98a !important;
+  --green-360:                     #4fb98a !important;
+
+  /* Mentions */
+  --mention-foreground:            #ffb48a !important;
+  --mention-background:            rgba(255, 122, 46, .16) !important;
+
+  /* Scrollbars */
+  --scrollbar-thin-thumb:          rgba(176, 140, 255, .22) !important;
+  --scrollbar-thin-track:          transparent !important;
+  --scrollbar-auto-thumb:          rgba(176, 140, 255, .22) !important;
+  --scrollbar-auto-track:          transparent !important;
+  --scrollbar-auto-scrollbar-color-thumb: rgba(176, 140, 255, .22) !important;
+  --scrollbar-auto-scrollbar-color-track: transparent !important;
+
+  /* Fonts: Inter-class body face with Discord's own as fallback */
+  --font-primary: "gg sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+html,
+body {
+  background: var(--pi-void) !important;
+}
+
+/* ============================================================
+   03  ATMOSPHERE
+   Four fixed layers, all animated with transform only, which stays on
+   the compositor and costs almost nothing. Each layer is taller than
+   the viewport by exactly one tile, then moves by exactly one tile, so
+   the loop has no visible seam.
+
+     html::before   smoke           slowest
+     body::before   far + mid embers
+     body::after    near embers     fastest
+     #app-mount::before  fracture glow, static, no animation
+   pointer-events: none keeps every layer from catching clicks.
+   ============================================================ */
+html::before,
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -1024px;
+  bottom: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Smoke sits under the UI. Surfaces are translucent where it matters. */
+html::before {
+  z-index: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221024%22 height=%221024%22%3E%3Cfilter id=%22a%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.0016 .0042%22 numOctaves=%224%22 seed=%227%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .54 0 0 0 0 .10 0 0 0 0 .20 3 0 0 0 -1.3%22/%3E%3C/filter%3E%3Cfilter id=%22b%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.0012 .0036%22 numOctaves=%223%22 seed=%2219%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .30 0 0 0 0 .15 0 0 0 0 .62 2.6 0 0 0 -1.25%22/%3E%3C/filter%3E%3Crect width=%221024%22 height=%221024%22 filter=%22url(%23a)%22/%3E%3Crect width=%221024%22 height=%221024%22 filter=%22url(%23b)%22 opacity=%22.7%22/%3E%3C/svg%3E") 0 0 / 1024px 1024px repeat;
+  opacity: .20;
+  animation: pi-rise-smoke 240s linear infinite;
+}
+
+/* Embers float above the UI but below popouts, so they read as
+   particles in the air. They are tiny and dim, so text stays legible. */
+body::before {
+  z-index: 3;
+  background-size: 1024px 1024px;
+  background-repeat: repeat;
+  background-image:
+    radial-gradient(circle 2px at 337px 856px,rgba(255,122,46,0.67),transparent),
+    radial-gradient(circle 3px at 442px 972px,rgba(255,122,46,0.63),transparent),
+    radial-gradient(circle 2px at 483px 6px,rgba(255,122,46,0.78),transparent),
+    radial-gradient(circle 3px at 296px 475px,rgba(255,122,46,0.69),transparent),
+    radial-gradient(circle 2px at 833px 904px,rgba(255,122,46,0.57),transparent),
+    radial-gradient(circle 2px at 237px 754px,rgba(255,122,46,0.71),transparent),
+    radial-gradient(circle 2px at 40px 928px,rgba(255,122,46,0.70),transparent),
+    radial-gradient(circle 2px at 309px 382px,rgba(230,58,63,0.61),transparent),
+    radial-gradient(circle 2px at 152px 404px,rgba(230,58,63,0.79),transparent),
+    radial-gradient(circle 2px at 145px 250px,rgba(255,122,46,0.65),transparent),
+    radial-gradient(circle 3px at 698px 299px,rgba(255,122,46,0.59),transparent),
+    radial-gradient(circle 2px at 924px 790px,rgba(255,122,46,0.62),transparent),
+    radial-gradient(circle 2px at 191px 325px,rgba(255,122,46,0.80),transparent),
+    radial-gradient(circle 2px at 1006px 143px,rgba(255,122,46,0.71),transparent),
+    radial-gradient(circle 2px at 652px 230px,rgba(255,122,46,0.51),transparent),
+    radial-gradient(circle 3px at 680px 709px,rgba(255,122,46,0.78),transparent),
+    radial-gradient(circle 3px at 345px 134px,rgba(255,122,46,0.51),transparent),
+    radial-gradient(circle 2px at 327px 75px,rgba(140,92,255,0.76),transparent),
+    radial-gradient(circle 3px at 833px 334px,rgba(230,58,63,0.66),transparent),
+    radial-gradient(circle 2px at 1005px 769px,rgba(255,122,46,0.78),transparent),
+    radial-gradient(circle 3px at 141px 899px,rgba(255,122,46,0.72),transparent),
+    radial-gradient(circle 3px at 589px 106px,rgba(255,122,46,0.68),transparent),
+    radial-gradient(circle 4px at 287px 496px,rgba(255,122,46,1.00),transparent),
+    radial-gradient(circle 6px at 246px 707px,rgba(255,122,46,0.72),transparent),
+    radial-gradient(circle 7px at 101px 654px,rgba(255,184,105,0.75),transparent),
+    radial-gradient(circle 6px at 880px 99px,rgba(255,122,46,0.71),transparent),
+    radial-gradient(circle 5px at 863px 389px,rgba(255,122,46,0.73),transparent),
+    radial-gradient(circle 6px at 125px 668px,rgba(140,92,255,0.78),transparent),
+    radial-gradient(circle 5px at 639px 291px,rgba(255,184,105,0.78),transparent),
+    radial-gradient(circle 5px at 884px 100px,rgba(255,122,46,0.97),transparent),
+    radial-gradient(circle 6px at 515px 582px,rgba(255,184,105,0.82),transparent);
+  opacity: .62;
+  mix-blend-mode: screen;
+  animation: pi-rise-mid 150s linear infinite;
+}
+
+body::after {
+  z-index: 3;
+  background-size: 1024px 1024px;
+  background-repeat: repeat;
+  background-image:
+    radial-gradient(circle 10px at 593px 171px,rgba(255,122,46,0.90),transparent),
+    radial-gradient(circle 14px at 733px 266px,rgba(255,122,46,0.89),transparent),
+    radial-gradient(circle 10px at 931px 50px,rgba(255,122,46,1.00),transparent),
+    radial-gradient(circle 12px at 40px 883px,rgba(230,58,63,0.86),transparent),
+    radial-gradient(circle 13px at 755px 352px,rgba(255,122,46,1.00),transparent),
+    radial-gradient(circle 13px at 755px 576px,rgba(255,122,46,0.90),transparent);
+  opacity: .55;
+  mix-blend-mode: screen;
+  animation: pi-rise-near 95s linear infinite;
+}
+
+@keyframes pi-rise-smoke { to { transform: translate3d(0, 1024px, 0); } }
+@keyframes pi-rise-mid   { to { transform: translate3d(0, 1024px, 0); } }
+@keyframes pi-rise-near  { to { transform: translate3d(0, 1024px, 0); } }
+
+/* Smoke is behind the app, so the app shell must be transparent for it
+   to show. Individual surfaces below add their own tint on top. */
+#app-mount {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+/* Fracture glow in the lower corner of the chat area. Static. */
+[class*="chatContent_"]::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 900px;
+  height: 900px;
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22700%22 height=%22700%22 viewBox=%220 0 700 700%22%3E%3Cdefs%3E%3Cfilter id=%22b%22 filterUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22700%22 height=%22700%22%3E%3CfeGaussianBlur stdDeviation=%226%22/%3E%3C/filter%3E%3CradialGradient id=%22f%22 gradientUnits=%22userSpaceOnUse%22 cx=%22700%22 cy=%22700%22 r=%22630%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23fff%22 stop-opacity=%22.7%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 width=%22700%22 height=%22700%22%3E%3Crect width=%22700%22 height=%22700%22 fill=%22url(%23f)%22/%3E%3C/mask%3E%3Cpath id=%22c0%22 d=%22M700 700L676 676L640 667L610 664L578 672L542 679L504 685L472 695M700 700L672 673L625 654L579 624L540 606L513 581L479 562L445 530L421 494L394 471L342 451M700 700L676 681L650 660L631 634L611 610L598 585L582 560L571 528L546 501L533 468L530 427%22/%3E%3Cpath id=%22c1%22 d=%22M542 679L536 693M504 685M672 673L659 655L646 641L637 623L626 602L615 589L607 566L604 549L603 530L599 516L598 499M513 581L494 580L471 579L446 584L421 586L395 582L375 579L355 575L336 567L322 555L300 542M445 530L449 516L452 494L451 470L451 450L444 427L442 411L439 389L435 372L428 349L425 327M394 471L398 450L397 432L391 405L391 381L394 357L405 334L412 310L421 283L426 256L433 240M342 451L338 438L339 419L345 398L353 385L360 367L364 353L372 338L385 323L399 311L409 299M631 634L629 619L623 605L618 595L611 584L603 571L597 557L590 546L584 535L577 526L565 517M611 610L609 588L611 572L613 557L613 545L614 532L612 515L605 496L604 481L597 467L588 449M582 560L571 551L557 547L548 540L536 533L524 528L514 526L502 526L491 524L480 525L471 528%22/%3E%3C/defs%3E%3Cg mask=%22url(%23m)%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg stroke=%22%23d8321f%22 opacity=%22.6%22 filter=%22url(%23b)%22%3E%3Cuse href=%22%23c0%22 stroke-width=%227.7%22/%3E%3Cuse href=%22%23c1%22 stroke-width=%225.4%22/%3E%3C/g%3E%3Cg stroke=%22%23ff9a4a%22 opacity=%22.95%22%3E%3Cuse href=%22%23c0%22 stroke-width=%222.4%22/%3E%3Cuse href=%22%23c1%22 stroke-width=%221.7%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right bottom / contain no-repeat;
+  opacity: .32;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 25%, transparent 72%);
+  mask-image: radial-gradient(circle at 100% 100%, #000 25%, transparent 72%);
+}
+[class*="chatContent_"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Film grain over everything, breaks up gradient banding. */
+#app-mount::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22128%22 height=%22128%22%3E%3Cfilter id=%22g%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.9%22 numOctaves=%222%22 seed=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.1%22/%3E%3C/filter%3E%3Crect width=%22128%22 height=%22128%22 filter=%22url(%23g)%22/%3E%3C/svg%3E") 0 0 / 128px 128px repeat;
+  opacity: .07;
+}
+
+/* ============================================================
+   04  SERVER RAIL
+   ============================================================ */
+nav[class*="guilds_"],
+[class*="guilds_"] [class*="scroller_"] {
+  background: transparent !important;
+}
+nav[class*="guilds_"] {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(7, 5, 10, .84), rgba(11, 8, 16, .78)) !important;
+  border-right: 1px solid var(--pi-edge);
+}
+nav[class*="guilds_"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22560%22 viewBox=%220 0 280 560%22%3E%3Cdefs%3E%3Cfilter id=%22b%22 filterUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22280%22 height=%22560%22%3E%3CfeGaussianBlur stdDeviation=%226%22/%3E%3C/filter%3E%3CradialGradient id=%22f%22 gradientUnits=%22userSpaceOnUse%22 cx=%220%22 cy=%22560%22 r=%22441%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23fff%22 stop-opacity=%22.7%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 width=%22280%22 height=%22560%22%3E%3Crect width=%22280%22 height=%22560%22 fill=%22url(%23f)%22/%3E%3C/mask%3E%3Cpath id=%22c0%22 d=%22M0 560L8 538L18 510L23 476L31 452L38 430L50 402L57 364L58 325L57 290L47 267M0 560L16 530L37 494L57 469L73 431L80 381L94 336L115 300L125 260L142 231L156 191%22/%3E%3Cpath id=%22c1%22 d=%22M31 452L26 442L21 431L15 422L4 415M50 402L43 394L35 389L26 382L20 374L9 366M58 325L46 315L39 301L31 292L23 280L19 269L13 255L4 244M57 469L57 449L56 433L52 418L50 404L49 389L52 373L59 358L60 343L59 331L60 320M156 191L144 172L133 159L125 140L118 125L112 112L103 94L87 82L79 62L66 41L61 24%22/%3E%3C/defs%3E%3Cg mask=%22url(%23m)%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg stroke=%22%23d8321f%22 opacity=%22.6%22 filter=%22url(%23b)%22%3E%3Cuse href=%22%23c0%22 stroke-width=%227.7%22/%3E%3Cuse href=%22%23c1%22 stroke-width=%225.4%22/%3E%3C/g%3E%3Cg stroke=%22%23ff9a4a%22 opacity=%22.95%22%3E%3Cuse href=%22%23c0%22 stroke-width=%222.4%22/%3E%3Cuse href=%22%23c1%22 stroke-width=%221.7%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") left bottom / 100% auto no-repeat;
+  opacity: .28;
+}
+
+[class*="listItem_"] [class*="wrapper_"] {
+  transition: transform .28s var(--pi-ease), filter .28s var(--pi-ease);
+}
+[class*="listItem_"]:hover [class*="wrapper_"] {
+  filter: brightness(1.12);
+}
+
+/* Icon tiles: dark glass with a hairline edge */
+[class*="listItem_"] [class*="icon_"],
+[class*="listItem_"] [class*="childWrapper_"] {
+  background-color: var(--pi-slate) !important;
+  box-shadow: inset 0 0 0 1px var(--pi-edge), 0 2px 8px rgba(0, 0, 0, .4);
+  transition: border-radius .28s var(--pi-ease), box-shadow .28s var(--pi-ease), background-color .28s var(--pi-ease);
+}
+[class*="listItem_"]:hover [class*="childWrapper_"] {
+  background-color: var(--pi-crimson) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 190, 150, .35), 0 0 18px rgba(201, 42, 58, .35);
+}
+
+/* Active-server indicator: a tall ember-gradient bar */
+[class*="pill_"] [class*="item_"] {
+  width: 4px !important;
+  background: linear-gradient(180deg, #ffb26b, var(--pi-ember) 45%, var(--pi-crimson)) !important;
+  border-radius: 0 4px 4px 0 !important;
+  box-shadow: 0 0 10px rgba(255, 122, 46, .55);
+}
+
+/* ============================================================
+   05  CHANNEL SIDEBAR AND USER PANEL
+   ============================================================ */
+[class*="sidebar_"] {
+  background:
+    linear-gradient(180deg, rgba(17, 13, 23, .76), rgba(11, 8, 16, .84)) !important;
+  border-right: 1px solid var(--pi-edge);
+}
+[class*="sidebar_"] [class*="container_"],
+[class*="sidebar_"] [class*="scroller_"] {
+  background: transparent !important;
+}
+
+/* Server header with a lit underline */
+[class*="sidebar_"] [class*="header_"] {
+  background: rgba(7, 5, 10, .55) !important;
+  border-bottom: 1px solid var(--pi-edge) !important;
+  box-shadow: 0 1px 0 rgba(201, 42, 58, .12), 0 8px 18px rgba(0, 0, 0, .25) !important;
+}
+
+/* Categories: small caps labels, quiet until hovered */
+[class*="containerDefault_"] [class*="name_"],
+[class*="categoryHeader_"] [class*="name_"] {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--pi-text-faint) !important;
+  transition: color .2s var(--pi-ease);
+}
+[class*="containerDefault_"]:hover [class*="name_"] {
+  color: var(--pi-silver) !important;
+}
+
+/* Channel rows */
+[class*="containerDefault_"] [class*="wrapper_"],
+[class*="channel_"] {
+  border-radius: var(--pi-radius) !important;
+}
+[class*="containerDefault_"] [class*="iconContainer_"] svg,
+[class*="channel_"] [class*="icon_"] {
+  transition: color .2s var(--pi-ease), filter .2s var(--pi-ease);
+}
+[class*="modeSelected_"] {
+  background:
+    linear-gradient(90deg, rgba(201, 42, 58, .20), rgba(201, 42, 58, .04) 70%, transparent) !important;
+  box-shadow: inset 2px 0 0 var(--pi-ember);
+}
+[class*="modeSelected_"] [class*="icon_"],
+[class*="modeSelected_"] [class*="name_"] {
+  color: #fff !important;
+}
+[class*="modeSelected_"] [class*="icon_"] {
+  filter: drop-shadow(0 0 5px rgba(255, 122, 46, .55));
+}
+
+/* Unread dot gets the ember colour */
+[class*="unread_"] {
+  background-color: var(--pi-ember) !important;
+  box-shadow: 0 0 8px rgba(255, 122, 46, .6);
+}
+
+/* Mention badges */
+[class*="numberBadge_"],
+[class*="lowerBadge_"] [class*="numberBadge_"] {
+  background-color: var(--pi-crimson) !important;
+  color: #fff !important;
+  box-shadow: 0 0 10px rgba(201, 42, 58, .5);
+}
+
+/* User panel: dark glass bar */
+section[class*="panels_"],
+[class*="panels_"] {
+  background: rgba(7, 5, 10, .72) !important;
+  border-top: 1px solid var(--pi-edge) !important;
+}
+
+/* ============================================================
+   06  CHAT HEADER
+   ============================================================ */
+[class*="chat_"] [class*="title_"],
+section[class*="title_"] {
+  background: rgba(11, 8, 16, .78) !important;
+  border-bottom: 1px solid var(--pi-edge) !important;
+  box-shadow: 0 1px 0 rgba(255, 122, 46, .06), 0 10px 24px rgba(0, 0, 0, .28) !important;
+}
+[class*="toolbar_"] [class*="iconWrapper_"],
+[class*="toolbar_"] [role="button"] {
+  transition: color .2s var(--pi-ease), filter .2s var(--pi-ease);
+}
+[class*="toolbar_"] [class*="iconWrapper_"]:hover,
+[class*="toolbar_"] [role="button"]:hover {
+  color: #fff !important;
+  filter: drop-shadow(0 0 6px rgba(176, 140, 255, .55));
+}
+
+/* Search box */
+[class*="search_"] [class*="DraftEditor"],
+[class*="searchBar_"] {
+  background: var(--pi-obsidian) !important;
+  border-radius: var(--pi-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--pi-edge);
+  transition: box-shadow .25s var(--pi-ease);
+}
+[class*="searchBar_"]:focus-within {
+  box-shadow: inset 0 0 0 1px rgba(176, 140, 255, .4), 0 0 14px rgba(140, 92, 255, .18);
+}
+
+/* ============================================================
+   07  MESSAGES
+   Messages sit in the environment, not on cards. The only separation
+   is a hover wash and a hairline between groups.
+   ============================================================ */
+[class*="chatContent_"],
+[class*="chat_"] [class*="content_"],
+main[class*="chatContent_"] {
+  background: rgba(17, 13, 23, .64) !important;
+}
+[class*="messagesWrapper_"],
+[class*="scrollerInner_"],
+ol[class*="scrollerInner_"] {
+  background: transparent !important;
+}
+
+[class*="message_"] {
+  transition: background-color .2s var(--pi-ease);
+}
+[class*="messageListItem_"]:hover [class*="message_"] {
+  background-color: rgba(176, 140, 255, .035) !important;
+}
+
+/* Group separation */
+[class*="groupStart_"] {
+  margin-top: 1.05rem;
+}
+
+/* Usernames and timestamps */
+[class*="username_"] {
+  font-weight: 650;
+  letter-spacing: .005em;
+}
+[class*="timestamp_"] {
+  font-size: .7rem;
+  color: var(--pi-text-faint) !important;
+  letter-spacing: .02em;
+}
+
+/* Mentions: a warm ember wash with a lit left edge */
+[class*="mentioned_"] {
+  background:
+    linear-gradient(90deg, rgba(255, 122, 46, .13), rgba(255, 122, 46, .02) 65%, transparent) !important;
+  box-shadow: inset 2px 0 0 var(--pi-ember);
+}
+[class*="mentioned_"]:hover {
+  background:
+    linear-gradient(90deg, rgba(255, 122, 46, .17), rgba(255, 122, 46, .03) 65%, transparent) !important;
+}
+.mention,
+[class*="mention_"],
+[class*="wrapper_"][class*="interactive"] {
+  color: var(--pi-mention-fg, #ffb48a) !important;
+  background: rgba(255, 122, 46, .14) !important;
+  border-radius: 5px;
+  transition: background-color .2s var(--pi-ease), color .2s var(--pi-ease);
+}
+.mention:hover,
+[class*="mention_"]:hover {
+  background: var(--pi-ember) !important;
+  color: #1a0c05 !important;
+}
+
+/* Replies */
+[class*="repliedMessage_"] {
+  opacity: .88;
+}
+[class*="repliedMessage_"]::before {
+  border-color: rgba(176, 140, 255, .28) !important;
+}
+
+/* The line marking where unread messages begin */
+[class*="divider_"][class*="isUnread_"],
+[class*="isUnread_"] {
+  border-color: var(--pi-crimson) !important;
+}
+[class*="unreadPill_"],
+[class*="isUnread_"] [class*="content_"] {
+  background-color: var(--pi-crimson) !important;
+}
+
+/* Hover action bar: a small dark-glass toolbar */
+[class*="buttonContainer_"] [class*="buttons_"],
+[class*="buttons_"] [class*="container_"] {
+  background: var(--pi-glass) !important;
+  border: 1px solid var(--pi-edge-hi) !important;
+  border-radius: var(--pi-radius) !important;
+  box-shadow: 0 6px 18px var(--pi-shadow) !important;
+}
+[class*="hoverBarButton_"]:hover {
+  background-color: var(--pi-active) !important;
+  color: #fff !important;
+}
+
+/* Reactions */
+[class*="reaction_"] {
+  background: var(--pi-slate) !important;
+  border: 1px solid var(--pi-edge) !important;
+  border-radius: 8px !important;
+  transition: border-color .2s var(--pi-ease), background-color .2s var(--pi-ease);
+}
+[class*="reaction_"]:hover {
+  border-color: var(--pi-edge-hi) !important;
+  background: var(--pi-glass) !important;
+}
+[class*="reactionMe_"] {
+  background: rgba(201, 42, 58, .16) !important;
+  border-color: rgba(255, 122, 46, .55) !important;
+}
+
+/* Embeds and code */
+[class*="embedWrapper_"] {
+  background: rgba(11, 8, 16, .75) !important;
+  border-radius: var(--pi-radius) !important;
+  border-color: var(--pi-edge) !important;
+}
+pre,
+code.inline,
+[class*="codeContainer_"] {
+  background: var(--pi-obsidian) !important;
+  border: 1px solid var(--pi-edge) !important;
+  border-radius: 8px;
+}
+blockquote > [class*="blockquoteDivider_"] {
+  background: linear-gradient(180deg, var(--pi-ember), var(--pi-crimson)) !important;
+}
+
+/* ============================================================
+   08  CHAT INPUT
+   ============================================================ */
+[class*="channelTextArea_"] {
+  background: transparent !important;
+}
+[class*="channelTextArea_"] [class*="scrollableContainer_"] {
+  background: linear-gradient(180deg, rgba(29, 23, 39, .92), rgba(21, 16, 29, .92)) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    inset 0 1px 0 var(--pi-sheen),
+    inset 0 0 0 1px var(--pi-edge),
+    0 8px 24px rgba(0, 0, 0, .35);
+  transition: box-shadow .3s var(--pi-ease);
+}
+[class*="channelTextArea_"]:focus-within [class*="scrollableContainer_"] {
+  box-shadow:
+    inset 0 1px 0 var(--pi-sheen),
+    inset 0 0 0 1px rgba(255, 122, 46, .38),
+    0 0 22px rgba(201, 42, 58, .18),
+    0 8px 24px rgba(0, 0, 0, .35);
+}
+[class*="channelTextArea_"] [class*="buttons_"] [role="button"],
+[class*="channelTextArea_"] button {
+  transition: color .2s var(--pi-ease), transform .2s var(--pi-ease);
+}
+[class*="channelTextArea_"] [class*="buttons_"] [role="button"]:hover {
+  color: var(--pi-ember) !important;
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   09  MEMBER LIST
+   ============================================================ */
+[class*="membersWrap_"],
+[class*="members_"] {
+  background: rgba(11, 8, 16, .90) !important;
+  border-left: 1px solid var(--pi-edge);
+}
+[class*="membersGroup_"] {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--pi-text-faint) !important;
+}
+[class*="member_"] {
+  border-radius: var(--pi-radius) !important;
+  transition: background-color .2s var(--pi-ease);
+}
+
+/* ============================================================
+   10  POPOUTS, MENUS, TOOLTIPS
+   Dark glass floating above the interface. Blur is used on these
+   only, so the cost is limited to what is on screen at the time.
+   ============================================================ */
+[class*="menu_"],
+[class*="popout_"],
+[class*="userPopoutOuter_"],
+[class*="userProfileOuter_"] {
+  background: rgba(17, 13, 23, .86) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  border: 1px solid var(--pi-edge-hi) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    inset 0 1px 0 var(--pi-sheen),
+    0 18px 48px var(--pi-shadow),
+    0 0 28px rgba(110, 21, 48, .18) !important;
+}
+[class*="menu_"] [class*="item_"] {
+  border-radius: 7px;
+  transition: background-color .15s var(--pi-ease), color .15s var(--pi-ease);
+}
+[class*="menu_"] [class*="focused_"] {
+  background: rgba(201, 42, 58, .28) !important;
+  color: #fff !important;
+}
+[class*="menu_"] [class*="colorDanger_"]:hover,
+[class*="menu_"] [class*="colorDanger_"][class*="focused_"] {
+  background: var(--pi-crimson) !important;
+}
+[class*="menu_"] [class*="separator_"] {
+  background: var(--pi-edge) !important;
+}
+
+[class*="tooltip_"] {
+  background: var(--pi-void) !important;
+  color: var(--pi-text) !important;
+  border: 1px solid var(--pi-edge-hi);
+  border-radius: 8px !important;
+  box-shadow: 0 8px 22px var(--pi-shadow) !important;
+}
+[class*="tooltipPointer_"] {
+  border-top-color: var(--pi-void) !important;
+}
+
+/* ============================================================
+   11  MODALS AND SETTINGS
+   ============================================================ */
+[class*="backdrop_"] {
+  background: rgba(3, 2, 5, .72) !important;
+}
+[class*="root_"][class*="modal"],
+div[class*="modal_"],
+[class*="focusLock_"] > [class*="root_"] {
+  background: rgba(17, 13, 23, .96) !important;
+  border: 1px solid var(--pi-edge-hi) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, .7), 0 0 50px rgba(110, 21, 48, .2) !important;
+}
+
+/* Settings pages: sidebar and content share the same material */
+[class*="standardSidebarView_"],
+[class*="layer_"] [class*="sidebarRegionScroller_"],
+[class*="sidebarRegion_"] {
+  background: rgba(11, 8, 16, .94) !important;
+}
+[class*="contentRegion_"],
+[class*="contentRegionScroller_"],
+[class*="contentColumn_"] {
+  background: rgba(17, 13, 23, .94) !important;
+}
+[class*="sidebarRegion_"] [class*="item_"][aria-selected="true"],
+[class*="sidebarRegion_"] [class*="selected_"] {
+  background: linear-gradient(90deg, rgba(201, 42, 58, .22), transparent) !important;
+  box-shadow: inset 2px 0 0 var(--pi-ember);
+  color: #fff !important;
+}
+
+/* ============================================================
+   12  VOICE
+   ============================================================ */
+[class*="voiceUser_"] [class*="avatar_"] {
+  transition: box-shadow .25s var(--pi-ease);
+}
+[class*="speaking_"],
+[class*="avatarSpeaking_"] {
+  box-shadow: 0 0 0 2px var(--pi-ember), 0 0 12px rgba(255, 122, 46, .5) !important;
+}
+[class*="rtcConnectionStatusConnected_"],
+[class*="connected_"] [class*="rtcConnectionStatus"] {
+  color: var(--status-positive) !important;
+}
+[class*="voiceCallWrapper_"],
+[class*="callContainer_"] {
+  background: var(--pi-void) !important;
+}
+[class*="tile_"],
+[class*="videoTile_"] {
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1px var(--pi-edge);
+}
+
+/* ============================================================
+   13  CONTROLS, SCROLLBARS, FOCUS
+   ============================================================ */
+[class*="lookFilled_"][class*="colorBrand_"] {
+  background: linear-gradient(180deg, #d83446, #b02131) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 2px 10px rgba(201, 42, 58, .3);
+  transition: filter .2s var(--pi-ease), box-shadow .2s var(--pi-ease);
+}
+[class*="lookFilled_"][class*="colorBrand_"]:hover {
+  filter: brightness(1.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 16px rgba(201, 42, 58, .45);
+}
+
+input[type="text"],
+input[type="search"],
+input[class*="inputDefault_"],
+textarea {
+  background: var(--pi-obsidian) !important;
+  border-color: var(--pi-edge) !important;
+}
+input[class*="inputDefault_"]:focus {
+  border-color: rgba(255, 122, 46, .5) !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(176, 140, 255, .20);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 122, 46, .45);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  background: rgba(201, 42, 58, .5);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 122, 46, .65);
+  outline-offset: 1px;
+}
+
+/* ============================================================
+   14  TYPOGRAPHY
+   Body text keeps Discord's readable face. Priestacy is used only for
+   a few decorative titles: the server name and modal headings. It is
+   never applied to messages, channel names or usernames.
+   ============================================================ */
+[class*="sidebar_"] [class*="header_"] [class*="name_"],
+[class*="modal_"] [class*="header_"] h1,
+[class*="modal_"] h1[class*="title_"] {
+  font-family: "Priestacy", "gg sans", "Segoe UI", sans-serif !important;
+  letter-spacing: .06em;
+  font-weight: 400;
+}
+h1, h2, h3 {
+  letter-spacing: .01em;
+}
+[class*="messageContent_"],
+[class*="markup_"] {
+  line-height: 1.42;
+}
+
+/* ============================================================
+   15  REDUCED MOTION
+   Particles and smoke stop completely. Transitions become instant.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html::before,
+  body::before,
+  body::after {
+    animation: none !important;
+    will-change: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+  }
+}
